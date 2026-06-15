@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaanilai - Weather</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="sky">
+    <div class="sun-glow"></div>
+    <div class="clouds" id="clouds"></div>
+    <div class="rain" id="rain"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+  
+    <div class="search-box">
+      <div class="input-wrapper">
+        <input type="text" id="cityInput" placeholder="Search city or town...">
+        <button id="searchBtn" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <button id="locationBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Use My Location
+      </button>
+      <div id="suggestions" class="suggestions hidden"></div>
+    </div>
+
+    <p id="errorMsg" class="error hidden"></p>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Fetching weather...</p>
+    </div>
+
+    <div id="weatherCard" class="weather-card hidden">
+      <div class="card-top">
+        <div class="location-info">
+          <h2 id="cityName"></h2>
+          <p id="dateTime"></p>
+        </div>
+        <div class="icon-temp">
+          <div id="weatherIcon" class="weather-icon"></div>
+          <span id="temperature"></span>
+        </div>
+      </div>
+      <p id="description"></p>
+
+      <div class="details">
+        <div class="detail-box">
+          <span class="detail-icon">🌡️</span>
+          <span class="label">Feels Like</span>
+          <p id="feelsLike"></p>
+        </div>
+        <div class="detail-box">
+          <span class="detail-icon">💧</span>
+          <span class="label">Humidity</span>
+          <p id="humidity"></p>
+        </div>
+        <div class="detail-box">
+          <span class="detail-icon">💨</span>
+          <span class="label">Wind Speed</span>
+          <p id="windSpeed"></p>
+        </div>
+        <div class="detail-box">
+          <span class="detail-icon">🧭</span>
+          <span class="label">Pressure</span>
+          <p id="pressure"></p>
+        </div>
+        <div class="detail-box">
+          <span class="detail-icon">👁️</span>
+          <span class="label">Visibility</span>
+          <p id="visibility"></p>
+        </div>
+        <div class="detail-box">
+          <span class="detail-icon">🌅</span>
+          <span class="label">Sunrise</span>
+          <p id="sunrise"></p>
+        </div>
+      </div>
+
+      <h3 class="forecast-title">5-Day Forecast</h3>
+      <div class="forecast" id="forecast"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
